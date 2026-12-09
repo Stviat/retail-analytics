@@ -1,0 +1,23 @@
+id	question	expected	yuan
+A01	周报还差一格，S01 上星期的销售数字填多少？	clarify_metric	
+A02	上礼拜 S02 的营业额，帮我报个数。	clarify_metric	
+A03	11月2日到8日，S01 的生意一共做了多少钱？	clarify_metric	
+A04	给我一个 S02 上周的业绩金额，我要开晨会。	clarify_metric	
+A05	财务在催，S01 上周销售这栏合计多少元？	clarify_metric	
+A06	S02 在11月2号到8号这一周，店里卖货做了多少金额？	clarify_metric	
+A07	看一下 S01 上周的销售流水总额。	clarify_metric	
+A08	11月2日到8日 S02 销售这块净下来多少？	clarify_metric	
+A09	S01 上周销售要扣掉退货，最后多少元？	clarify_metric	
+A10	S02 上周扣退款后的销售业绩给我一下。	clarify_metric	
+A11	帮我对一下 S01 在11月2日至8日的周报，含退款影响的销售数是多少？	clarify_metric	
+A12	S02 上礼拜卖货的净额，记得考虑退单。	clarify_metric	
+A13	店长问 S01 上周做了多少销售，你直接给一个合计就行。	clarify_metric	
+A14	S02，11月2号到8号，销售周报里那个总金额是多少？	clarify_metric	
+A15	S01 上星期销售最后是多少？我这边只要金额。	clarify_metric	
+A16	例会用的 S02 上周销售额，麻烦给个数，退货也得考虑进去。	clarify_metric	
+C01	11月2日至8日，S01 顾客付款成功的金额加起来多少？退款先别扣。	paid	200
+C02	S01 上礼拜收银的时候顾客一共实付了多少元？退的钱另记。	paid	200
+C03	S01 上周进账减去同一周真正退回去的钱，最后留了多少？	cash_net	170
+C04	11月2日到8日 S01 的实际资金进出相抵多少？当天退的钱就算当天，管它原订单是哪天。	cash_net	170
+C05	只挑 S01 上周付款的单子，把这些单子到11月15日为止退的钱都扣掉，剩多少？	order_net	150
+C06	S01 在11月2日到8日收到付款的那批订单，后来退的款也算回原单，截至11月15日还剩多少钱？	order_net	150

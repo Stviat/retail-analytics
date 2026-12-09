@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>门店经营分析工作台</title>
+<style>
+/*!
+ * Tabler v1.4.0 (https://tabler.io)
+ * Copyright 2018-2025 The Tabler Authors
+ * Copyright 2018-2025 codecalm.net Paweł Kuna
+ * Licensed under MIT (https://github.com/tabler/tabler/blob/master/LICENSE)
+ */
+/*! Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE. */
+.card {
+  --tblr-card-spacer-y: 1rem;
+  --tblr-card-spacer-x: 1.25rem;
+  --tblr-card-title-spacer-y: 1.25rem;
+  --tblr-card-title-color: ;
+  --tblr-card-subtitle-color: ;
+  --tblr-card-border-width: var(--tblr-border-width);
+  --tblr-card-border-color: var(--tblr-border-color-translucent);
+  --tblr-card-border-radius: var(--tblr-border-radius-lg);
+  --tblr-card-box-shadow: var(--tblr-shadow-card);
+  --tblr-card-inner-border-radius: calc(var(--tblr-border-radius-lg) - (var(--tblr-border-width)));
+  --tblr-card-cap-padding-y: 1rem;
+  --tblr-card-cap-padding-x: 1.25rem;
+  --tblr-card-cap-bg: var(--tblr-bg-surface-tertiary);
+  --tblr-card-cap-color: inherit;
+  --tblr-card-height: ;
+  --tblr-card-color: inherit;
+  --tblr-card-bg: var(--tblr-bg-surface);
+  --tblr-card-img-overlay-padding: 1rem;
+  --tblr-card-group-margin: 1.5rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: var(--tblr-card-height);
+  color: var(--tblr-body-color);
+  word-wrap: break-word;
+  background-color: var(--tblr-card-bg);
+  background-clip: border-box;
+  border: var(--tblr-card-border-width) solid var(--tblr-card-border-color);
+  border-radius: var(--tblr-card-border-radius);
+  box-shadow: var(--tblr-card-box-shadow);
+}
+.card-header {
+  padding: var(--tblr-card-cap-padding-y) var(--tblr-card-cap-padding-x);
+  margin-bottom: 0;
+  color: var(--tblr-card-cap-color);
+  background-color: var(--tblr-card-cap-bg);
+  border-bottom: var(--tblr-card-border-width) solid var(--tblr-card-border-color);
+}
+.btn-list {
+  --tblr-list-gap: 0.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tblr-list-gap);
+}
+.form-control {
+  display: block;
+  width: 100%;
+  padding: 0.5625rem 1rem;
+  font-family: var(--tblr-body-font-family);
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.25rem;
+  color: var(--tblr-body-color);
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background-color: var(--tblr-bg-forms);
+  background-clip: padding-box;
+  border: var(--tblr-border-width) solid var(--tblr-border-color);
+  border-radius: var(--tblr-border-radius);
+  box-shadow: var(--tblr-shadow-input);
+  transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+:root{--tblr-border-width:1px;--tblr-border-radius-lg:12px;--tblr-border-radius:7px;--tblr-border-color-translucent:#d7e2dd;--tblr-border-color:#d7e2dd;--tblr-body-font-family:inherit;--tblr-body-color:#172f31;--tblr-bg-forms:#fafcf9}
+
+:root{--ink:#172f31;--muted:#51686a;--line:#d7e2dd;--green:#12644c;--bg:#eff3ef;--paper:#fff;--rose:#a14439;font:15px/1.6 "Inter","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--bg)}
+*{box-sizing:border-box}body{margin:0}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;background:white;padding:6px 12px}button:hover{border-color:var(--green)}button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #57a58c;outline-offset:2px}button:disabled{opacity:.55;cursor:wait}
+.top{background:#193d36;color:#fff;padding:14px max(5vw,20px);display:flex;align-items:center;gap:12px}.logo{display:flex;gap:3px;align-items:flex-end;border:1px solid #73a68e;border-radius:8px;padding:7px}.logo i{width:4px;background:#b6e5bf;height:8px}.logo i:nth-child(2){height:14px}.logo i:nth-child(3){height:19px}.top strong{font-size:17px}.top small{margin-left:auto;color:#d6e8dc}
+main{max-width:1420px;padding:clamp(18px,3vw,42px) clamp(14px,4vw,56px);margin:auto}.heading,.sectionhead,.tools,.chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.heading,.sectionhead{justify-content:space-between}.heading{margin-bottom:22px}h1,h2,h3,p{margin:0}h1{font-size:clamp(25px,3.4vw,39px);letter-spacing:-.055em}h2{font-size:19px}h3{font-size:16px}.muted,small,label{color:var(--muted)}input{display:block;border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:white}
+.grid{display:grid;grid-template-columns:minmax(300px,.85fr) minmax(400px,1.35fr);gap:18px;align-items:start}.panel{border:1px solid var(--line);background:var(--paper);border-radius:14px;min-width:0;overflow:hidden}.sectionhead{padding:17px 20px;border-bottom:1px solid var(--line)}.chatbody,.resultbody,form{padding:18px 20px}.chatbody{max-height:50vh;overflow:auto}.welcome{padding:4px 0 12px}.chips{margin-top:12px}.chips button,.turn button{font-size:13px}.turn+.turn{margin-top:18px}.utterance{background:#e8f1ea;border-radius:10px 10px 2px 10px;padding:8px 13px;width:fit-content;max-width:93%;margin-left:auto}.reply{margin-top:10px;white-space:pre-wrap}.turn button{margin-top:8px}
+form{border-top:1px solid var(--line)}textarea{width:100%;display:block;background:#fafcf9;border:1px solid var(--line);border-radius:8px;padding:10px;resize:vertical;margin:6px 0 10px}.tools{justify-content:space-between}.primary{background:var(--green);color:white;padding:6px 20px}.badge{font-size:12px;color:var(--green);background:#e6f1e8;border-radius:5px;padding:3px 8px}
+.amountbox{background:#214b40;color:#fff;padding:21px 22px;border-radius:10px}.amount{font:600 clamp(36px,5vw,58px)/1.2 "Inter","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.045em;margin:7px 0}.amountbox small{color:#dbebdd}.formula{padding:13px 0 15px;color:var(--muted)}.resultbody h3{margin:11px 0 7px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:13px}th,td{border-bottom:1px solid var(--line);text-align:left;padding:9px 6px}th{color:var(--muted);background:#f4f7f4;font-weight:500}td:last-child,th:last-child{text-align:right;font-variant-numeric:tabular-nums}.refund{color:var(--rose)}.empty{padding:30px 0;color:var(--muted)}details{margin:13px 0 0}summary{cursor:pointer;color:var(--green)}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}.tabs button[aria-pressed=true]{background:#daede0;border-color:#9fc6af;color:#144b36}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.chatbody{max-height:42vh}.sectionhead,.chatbody,form,.resultbody{padding:15px}.heading{align-items:end}.top{padding:10px 16px}.top small{font-size:11px}}
+</style>
+</head><body>
+<header class="top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span><strong>零售经营分析</strong><small id="status" role="status">正在连接模型…</small></header>
+<main><div class="heading"><div><h1>门店问数工作台</h1><p class="muted">演示门店 S01、S02 · 合成交易数据</p></div><label>查询参考日<input type="date" id="ref" value="2026-11-09" required></label></div>
+<div class="grid"><section class="card panel"><div class="card-header sectionhead"><h2>经营问答</h2><button id="clear" type="button">新对话</button></div>
+<div class="chatbody" id="scroll"><div id="intro" class="welcome"><p>想核对哪家门店的销售？</p><div class="btn-list chips" id="examples"></div></div><div id="log" aria-live="polite"></div></div>
+<form><label for="msg">你的问题</label><textarea class="form-control" id="msg" rows="3" required maxlength="1500" placeholder="例如：S01 上周销售扣掉退款后还剩多少？"></textarea><div class="tools"><small>支持补充条件和切换口径</small><button id="send" class="primary">发送</button></div></form></section>
+<section class="card panel" aria-labelledby="resulttitle"><div class="card-header sectionhead"><h2 id="resulttitle">金额与交易明细</h2><span class="badge" id="mode"></span></div><div class="resultbody"><div class="tabs" id="sampleTabs" aria-label="样例查询口径"></div><div id="result" aria-live="polite"></div></div></section></div></main>
+<script>
+const el=id=>document.getElementById(id);
+let state={}, revision=0, busy=false;
+function add(parent,tag,text,cls){const node=document.createElement(tag);node.textContent=text;if(cls)node.className=cls;parent.append(node);return node}
+function button(parent,label,action){const b=add(parent,'button',label);b.type='button';b.onclick=action;return b}
+function money(cents){return cents==null?'暂不可报':new Intl.NumberFormat('zh-CN',{style:'currency',currency:'CNY'}).format(cents/100)}
+function inclusiveEnd(exclusive){const end=new Date(exclusive+'T00:00:00Z');end.setUTCDate(end.getUTCDate()-1);return end.toISOString().slice(0,10)}
+function table(parent,headers,rows){const wrap=add(parent,'div','','tablewrap'),t=add(wrap,'table',''),head=t.createTHead().insertRow();for(const title of headers)add(head,'th',title).scope='col';const body=t.createTBody();for(const row of rows){const tr=body.insertRow();for(const value of row)add(tr,'td',value);if(row.at(-1).toString().startsWith('-'))tr.lastChild.className='refund'}}
+function notice(mode,message){el('mode').textContent=mode;el('result').replaceChildren();add(el('result'),'p',message,'empty')}
+function render(data,mode){const root=el('result');root.replaceChildren();el('mode').textContent=mode;
+ const c=data.current,box=add(root,'div','','amountbox');
+ add(box,'div',data.name);add(box,'div',money(c.cents),'amount');
+ add(box,'small',data.store+' · '+c.start+' 至 '+inclusiveEnd(c.end_exclusive));
+ add(root,'p',data.formula+'。退款观察截至 '+inclusiveEnd(c.cutoff_exclusive)+'（含当天）。','formula');
+ if(data.comparison){const p=data.comparison;add(root,'p','较上期变动 '+money(p.delta_cents)+(p.change_percent==null?'':'（'+p.change_percent+'%）'))}
+ if(c.gaps.length){add(root,'h3','缺失或异常批次');table(root,['日期','批次','原因'],c.gaps.map(g=>[g.day,g.kind==='payments'?'支付':'退款',g.reason]))}
+ else {add(root,'h3','交易明细');if(c.entries?.length)table(root,['发生日','计入日','事件 / 订单','计入金额'],c.entries.map(e=>[e.event_day,e.bucket,(e.kind==='payments'?'支付 ':'退款 ')+e.event_id+' / '+e.order_id,money(e.signed_cents)]));else add(root,'p','该期间没有计入此口径的交易。','muted')}
+ if(c.days){add(root,'h3','每日小计');table(root,['归属日','金额'],c.days.map(d=>[d.day,money(d.cents)]))}
+ const detail=add(root,'details','');add(detail,'summary','查看完整查询结果');add(detail,'pre',JSON.stringify(data,null,2))}
+const options=[['paid','顾客实付'],['cash_net','当期净收款'],['order_net','订单净额']];
+async function sample(metric){const token=++revision;notice('样例查询','正在读取 S01 样例周…');for(const b of el('sampleTabs').children)b.setAttribute('aria-pressed',String(b.dataset.metric===metric));
+ const p=new URLSearchParams({store:'S01',metric,start:'2026-11-02',end:'2026-11-09',cutoff:'2026-11-16',details:'true'});
+ try{const r=await fetch('/query?'+p);if(!r.ok)throw Error();const d=await r.json();if(token===revision)render(d,'样例查询 · S01')}catch{if(token===revision)notice('样例查询','样例数据暂不可用，可切换口径重试。')}}
+for(const [m,title] of options)button(el('sampleTabs'),title,()=>sample(m)).dataset.metric=m;
+function reset(){state={};el('msg').value='';el('log').replaceChildren();el('intro').hidden=false;el('sampleTabs').hidden=false;el('sampleTabs').style.display='';sample('cash_net');el('msg').focus()}
+function fill(q){el('msg').value=q;el('msg').focus()}
+for(const text of ['S01 上周销售扣掉退款后还剩多少？','S01 上周顾客实付多少？'])button(el('examples'),text,()=>fill(text));
+el('clear').onclick=reset;el('ref').onchange=reset;
+async function status(){try{const r=await fetch('/chat/status');if(!r.ok)throw Error();const d=await r.json();el('status').textContent=d.model+' · '+(d.key_configured?'已配置':'待配置')}catch{el('status').textContent='模型状态暂不可用'}}
+document.querySelector('form').onsubmit=async event=>{event.preventDefault();const message=el('msg').value.trim();if(busy||!message||!el('ref').value)return;
+ busy=true;++revision;el('intro').hidden=true;el('sampleTabs').style.display='none';for(const id of ['ref','msg','send','clear'])el(id).disabled=true;
+ const turn=add(el('log'),'article','','turn');add(turn,'p',message,'utterance');const reply=add(turn,'p','正在解析问题…','reply');notice('查询中','正在核对查询条件…');
+ function latest(){el('scroll').scrollTop=el('scroll').scrollHeight}latest();
+ try{const r=await fetch('/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,reference_day:el('ref').value,state})});const d=await r.json();if(!r.ok)throw Error(typeof d.detail==='string'?d.detail:'查询暂时失败');state=d.state;el('msg').value='';reply.textContent=d.message;
+ if(d.result){render(d.result,'本轮查询');button(turn,'查看这次结果',()=>{if(!busy)render(d.result,'历史查询')})}
+ else if(d.status==='clarify'){notice('等待补充',d.message);if(state.refund_basis_pending){for(const q of ['按退款实际发生日','按原支付订单归属'])button(turn,q,()=>{if(!busy&&turn===el('log').lastChild)fill(q)});}}
+ else notice('当前查询',d.message);
+ }catch(err){reply.textContent=err.message;notice('查询失败','可以重新发送本轮问题。')}
+ finally{busy=false;for(const id of ['ref','msg','send','clear'])el(id).disabled=false;latest();el('msg').focus();status()}};
+sample('cash_net');status();
+</script></body></html>
