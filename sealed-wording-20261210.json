@@ -1,0 +1,19 @@
+{
+  "version": "sealed-after-schema-fix-20261210",
+  "reference_day": "2026-11-09",
+  "note": "Frozen after the generic schema fix; do not tune on these outputs. Assistant-authored labels, same small ledger; independent human review pending.",
+  "cases": [
+    {"id":"S01","family":"ambiguous","turns":[{"message":"S01上个自然周的销售，售后退款也考虑进去，报一个金额。","expected":{"status":"clarify","state":{"metric":null}}}]},
+    {"id":"S02","family":"ambiguous","turns":[{"message":"11月2日到8日，S02的退货抵减销售要填多少？","expected":{"status":"clarify","state":{"metric":null}}}]},
+    {"id":"S03","family":"ambiguous","turns":[{"message":"我在做S01上周汇总，退费之后到手多少钱？退款归哪天我还没想好。","expected":{"status":"clarify","state":{"metric":null}}}]},
+    {"id":"S04","family":"ambiguous","turns":[{"message":"S02上一周业绩里要扣售后返款，给我总计就好。","expected":{"status":"clarify","state":{"metric":null}}}]},
+    {"id":"S05","family":"cash","turns":[{"message":"S01，上周收入的钱和那一周从账户退给顾客的钱相抵，退款按出账日期，别按原订单日期。","expected":{"status":"answer","metric":"cash_net","store":"S01","cents":17000,"entry_ids":["B","R1"]}}]},
+    {"id":"S06","family":"cash","turns":[{"message":"S01在11月9日到15日的资金净流入，进账减该期间实际退回的款，首尾两天都算。","expected":{"status":"answer","metric":"cash_net","store":"S01","cents":-5000,"entry_ids":["R2"],"start":"2026-11-09","end_exclusive":"2026-11-16"}}]},
+    {"id":"S07","family":"cash","turns":[{"message":"S02上周只看收退发生在那周的现金净流量，旧订单本周退款也要扣。","expected":{"status":"answer","metric":"cash_net","store":"S02","cents":0,"entry_ids":[]}}]},
+    {"id":"S08","family":"cohort","turns":[{"message":"S01，10月31日到11月3日付过款的订单放在一组，把这组截至11月15日（含当天）的退款扣掉。","expected":{"status":"answer","metric":"order_net","store":"S01","cents":22000,"entry_ids":["A","B","R1","R2"],"start":"2026-10-31","end_exclusive":"2026-11-04"}}]},
+    {"id":"S09","family":"cohort","turns":[{"message":"查S01上周付款那组订单的净值，退货跟订单归属，观察只到11月9日晚上结束。","expected":{"status":"answer","metric":"order_net","store":"S01","cents":20000,"entry_ids":["B"],"cutoff_exclusive":"2026-11-10"}}]},
+    {"id":"S10","family":"cohort","turns":[{"message":"S02上周付钱的那批单，不管退款哪天发生都算回这些单上，截至11月15日末还有多少？","expected":{"status":"answer","metric":"order_net","store":"S02","cents":0,"entry_ids":[]}}]},
+    {"id":"S11","family":"paid","turns":[{"message":"S01上周订单支付成功的原金额加起来，售后退款先放旁边，别减。","expected":{"status":"answer","metric":"paid","store":"S01","cents":20000,"entry_ids":["B"]}}]},
+    {"id":"S12","family":"paid","turns":[{"message":"S01从10月31日至11月3日，含这两天，顾客付款总计；退款另外出表，不参与这个数。","expected":{"status":"answer","metric":"paid","store":"S01","cents":30000,"entry_ids":["A","B"],"start":"2026-10-31","end_exclusive":"2026-11-04"}}]}
+  ]
+}

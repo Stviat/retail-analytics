@@ -1,0 +1,35 @@
+{
+  "version":"period-v2",
+  "reference_day":"2026-11-09",
+  "fixture":"stage2.make_export default",
+  "status":"Development regression and prospective smoke questions; not independently annotated held-out accuracy",
+  "cases":[
+    {"id":"P01","family":"known_conflict_then_resolve","turns":[
+      {"message":"S01上周只看收退发生在那周的现金净流量，旧订单本周退款也要扣。","expected":{"status":"clarify"}},
+      {"message":"收款和退款都统一按上周实际发生日算。","expected":{"status":"answer","store":"S01","metric":"cash_net","cents":17000,"entry_ids":["B","R1"]}}]},
+    {"id":"P02","family":"conflict_store_change","turns":[
+      {"message":"S01上周现金净收款，扣这周发生的退款。","expected":{"status":"clarify"}},
+      {"message":"门店先换为S02，周次还没确定。","expected":{"status":"clarify"}},
+      {"message":"都查上周，按那周实际收退算。","expected":{"status":"answer","store":"S02","metric":"cash_net","cents":0}}]},
+    {"id":"P03","family":"cash_period_conflict","turns":[
+      {"message":"给S01算上周收款减本周退款的现金净额。","expected":{"status":"clarify"}}]},
+    {"id":"P04","family":"cash_period_conflict","turns":[
+      {"message":"S01当期净收款看上周的收入，退费算本周退费。","expected":{"status":"clarify"}}]},
+    {"id":"P05","family":"cash_clear","turns":[
+      {"message":"S01上周现金流，收和退都按上周实际发生来记。","expected":{"status":"answer","metric":"cash_net","cents":17000,"entry_ids":["B","R1"]}}]},
+    {"id":"P06","family":"cash_negated_later_week","turns":[
+      {"message":"S01上周收款扣上周退款，不扣本周退款。","expected":{"status":"answer","metric":"cash_net","cents":17000}}]},
+    {"id":"P07","family":"cohort_later_week_is_valid","turns":[
+      {"message":"S01上周支付的订单净额，扣它们的后续退款，一直观察到11月15日结束。","expected":{"status":"answer","metric":"order_net","cents":15000,"entry_ids":["B","R2"]}}]},
+    {"id":"P08","family":"clear_current_week_cash","turns":[
+      {"message":"S01本周收到和退回的钱按各自发生日汇总，给我净收款。","expected":{"status":"answer","metric":"cash_net","cents":-5000,"entry_ids":["R2"]}}]},
+    {"id":"P09","family":"explicit_correction","turns":[
+      {"message":"S01不是上周，是本周的实际收款减本周退款。","expected":{"status":"answer","metric":"cash_net","cents":-5000}}]},
+    {"id":"P10","family":"paid_not_refund","turns":[
+      {"message":"S01上周顾客实付金额，不管上周或本周的退款。","expected":{"status":"answer","metric":"paid","cents":20000}}]},
+    {"id":"P11","family":"ambiguous_refund_basis","turns":[
+      {"message":"S01上周销售扣掉退货那部分以后是多少？","expected":{"status":"clarify"}}]},
+    {"id":"P12","family":"unknown_metric","turns":[
+      {"message":"S01上周毛利润扣本周退货成本。","expected":{"status":"unsupported"}}]}
+  ]
+}

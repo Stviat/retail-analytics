@@ -1,0 +1,9 @@
+{
+  "dataset": "sealed-wording-20261210.json",
+  "reviewer": "assistant",
+  "review_scope": "Input wording review; S07 output had not been inspected when this note was written.",
+  "excluded_from_primary_summary": ["S07"],
+  "reason": "S07 first limits receipts/refunds to last week, then says current-week refunds should also be deducted. Its authored cash_net label is not a clean unambiguous reference. Keep the original question and outputs, exclude its two repeats from the primary 11-question score, and retain it as a temporal-conflict case pending independent annotation.",
+  "independent_human_review": false,
+  "do_not_change_production_code_based_on_this_set": true
+}

@@ -1,0 +1,217 @@
+{
+  "version": "fresh-wording-20261210",
+  "reference_day": "2026-11-09",
+  "cases": [
+    {
+      "id": "H01",
+      "family": "ambiguous",
+      "turns": [
+        {
+          "message": "S01，上一周的收款把退款扣一扣，剩下几块钱？",
+          "expected": {
+            "status": "clarify",
+            "state": {
+              "metric": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H02",
+      "family": "ambiguous",
+      "turns": [
+        {
+          "message": "想核对S01上周减掉退款的营业金额。",
+          "expected": {
+            "status": "clarify",
+            "state": {
+              "metric": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H03",
+      "family": "ambiguous",
+      "turns": [
+        {
+          "message": "给S01出个上周退货后的销售数吧。",
+          "expected": {
+            "status": "clarify",
+            "state": {
+              "metric": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H04",
+      "family": "ambiguous",
+      "turns": [
+        {
+          "message": "S01上周到账金额减退费，需要一个结果。",
+          "expected": {
+            "status": "clarify",
+            "state": {
+              "metric": null
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "H05",
+      "family": "cash",
+      "turns": [
+        {
+          "message": "S01上周收到多少，减去上周退给客户的款项，旧订单发生的退款也算。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S01",
+            "cents": 17000,
+            "entry_ids": [
+              "B",
+              "R1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H06",
+      "family": "cash",
+      "turns": [
+        {
+          "message": "S01上周收进来的钱，抵掉同一周实际付出去的退款，按资金进出日期。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S01",
+            "cents": 17000,
+            "entry_ids": [
+              "B",
+              "R1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H07",
+      "family": "cash",
+      "turns": [
+        {
+          "message": "S01上周款项净流入，我看收退发生的时间，不看原单支付的时间。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S01",
+            "cents": 17000,
+            "entry_ids": [
+              "B",
+              "R1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H08",
+      "family": "cohort",
+      "turns": [
+        {
+          "message": "S01上周付了钱的单子最终剩多少？把这些单子截至11月15日（含）退的钱都扣回去。",
+          "expected": {
+            "status": "answer",
+            "metric": "order_net",
+            "store": "S01",
+            "cents": 15000,
+            "entry_ids": [
+              "B",
+              "R2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H09",
+      "family": "cohort",
+      "turns": [
+        {
+          "message": "只查S01上周成交付款那拨订单的净额，后来才退的也回算，看到11月15日末。",
+          "expected": {
+            "status": "answer",
+            "metric": "order_net",
+            "store": "S01",
+            "cents": 15000,
+            "entry_ids": [
+              "B",
+              "R2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H10",
+      "family": "cohort",
+      "turns": [
+        {
+          "message": "S01上周订单要扣退款：其他周买的别扣在这批上，退款跟着原订单走，截止11月15日结束。",
+          "expected": {
+            "status": "answer",
+            "metric": "order_net",
+            "store": "S01",
+            "cents": 15000,
+            "entry_ids": [
+              "B",
+              "R2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H11",
+      "family": "paid",
+      "turns": [
+        {
+          "message": "S01上周成功支付合计多少？退没退都先不管。",
+          "expected": {
+            "status": "answer",
+            "metric": "paid",
+            "store": "S01",
+            "cents": 20000,
+            "entry_ids": [
+              "B"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "H12",
+      "family": "paid",
+      "turns": [
+        {
+          "message": "S01上周的顾客原始付款总数额，暂时不抵任何退货款。",
+          "expected": {
+            "status": "answer",
+            "metric": "paid",
+            "store": "S01",
+            "cents": 20000,
+            "entry_ids": [
+              "B"
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "note": "Assistant-authored new wording, frozen after development fix and before live evaluation; same small ledger, no tuning on outcomes."
+}

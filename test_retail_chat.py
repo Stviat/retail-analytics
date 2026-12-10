@@ -84,3 +84,27 @@ class ModelTurns(unittest.TestCase):
             with self.assertRaises(HTTPException) as error:
                 infer(turn)
             self.assertEqual(error.exception.status_code,503)
+
+    def test_schema_recovery_is_bounded_and_counts_usage(self):
+        from io import BytesIO
+        def response(content):
+            return BytesIO(json.dumps({"usage":{"total_tokens":10},"choices":[
+                {"finish_reason":"stop","message":{"content":json.dumps(content)}}]}).encode())
+        invalid={"action":"update","exclude_refunds":True}
+        valid={"action":"update","metric":"paid","refund_basis":"exclude_refunds","metric_evidence":"不扣退款"}
+        turn=Turn(message="S01上周不扣退款",reference_day=date(2026,11,9))
+        usage={}
+        with patch("retail_chat.api_key",return_value="fixture"), patch("retail_chat.urlopen",
+                   side_effect=[response(invalid),response(valid)]) as send:
+            self.assertEqual(infer(turn,usage=usage).metric,"paid")
+            self.assertEqual(send.call_count,2)
+            repair=json.loads(send.call_args.args[0].data)["messages"][-1]["content"]
+            self.assertIn("extra_forbidden",repair)
+            self.assertNotIn("fixture",repair)
+        self.assertEqual(usage,{"api_calls":2,"total_tokens":20,"schema_repair_calls":1})
+        with patch("retail_chat.api_key",return_value="fixture"), patch("retail_chat.urlopen",
+                   side_effect=[response(invalid),response(invalid)]) as send:
+            with self.assertRaises(HTTPException) as error:infer(turn)
+            self.assertEqual(send.call_count,2)
+            self.assertEqual(error.exception.model_diagnostics["code"],"model_schema")
+            self.assertNotIn("input",error.exception.model_diagnostics["fields"][0])

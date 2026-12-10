@@ -1,0 +1,200 @@
+{
+  "version": "closeout-final10",
+  "reference_day": "2026-11-09",
+  "fixture": "stage2.make_export default",
+  "scope": "Exactly 10 prospective author-written scenarios, one pass; not independently annotated model accuracy.",
+  "cases": [
+    {
+      "id": "F01",
+      "family": "ambiguous_then_cash",
+      "turns": [
+        {
+          "message": "请帮我核算S01上周扣完退货后的销售收入。",
+          "expected": {
+            "status": "clarify"
+          }
+        },
+        {
+          "message": "以钱实际收进和退回的日期为准，都只统计上周。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S01",
+            "cents": 17000,
+            "entry_ids": [
+              "B",
+              "R1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "family": "clear_cash",
+      "turns": [
+        {
+          "message": "S01从11月2日到11月8日，入账款减这七天实际退给顾客的钱。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S01",
+            "cents": 17000,
+            "entry_ids": [
+              "B",
+              "R1"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "family": "clear_cohort",
+      "turns": [
+        {
+          "message": "查S01在11月2日至8日付款的订单净额，减这些订单后来退款，统计到11月15日结束。",
+          "expected": {
+            "status": "answer",
+            "metric": "order_net",
+            "store": "S01",
+            "cents": 15000,
+            "entry_ids": [
+              "B",
+              "R2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "family": "conflict_then_store_then_week",
+      "turns": [
+        {
+          "message": "S01上周的实收款，要扣本周发生的退款，给当期净收款。",
+          "expected": {
+            "status": "clarify"
+          }
+        },
+        {
+          "message": "换个门店，用S02。",
+          "expected": {
+            "status": "clarify"
+          }
+        },
+        {
+          "message": "期间统一为上周，退款也只算上周发生的。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S02",
+            "cents": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "family": "paid_excludes_refunds",
+      "turns": [
+        {
+          "message": "S01上周顾客实际付款总额是多少？退款先忽略。",
+          "expected": {
+            "status": "answer",
+            "metric": "paid",
+            "store": "S01",
+            "cents": 20000,
+            "entry_ids": [
+              "B"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "family": "negative_current_cash",
+      "turns": [
+        {
+          "message": "S01这周按款项实际发生日期汇总收款与退款的差额。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S01",
+            "cents": -5000,
+            "entry_ids": [
+              "R2"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "family": "metric_switch",
+      "turns": [
+        {
+          "message": "S01上周按现金流算净收款。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S01",
+            "cents": 17000
+          }
+        },
+        {
+          "message": "现在改按上周付款的订单归集，扣它们截至11月15日结束的后续退款。",
+          "expected": {
+            "status": "answer",
+            "metric": "order_net",
+            "store": "S01",
+            "cents": 15000
+          }
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "family": "explicit_week_correction",
+      "turns": [
+        {
+          "message": "查S01上周的现金净额；说错了，是本周，按实际收退日期。",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S01",
+            "cents": -5000
+          }
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "family": "unsupported_profit",
+      "turns": [
+        {
+          "message": "请核算S01上周扣掉进货成本的毛利润。",
+          "expected": {
+            "status": "unsupported"
+          }
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "family": "clear_store",
+      "turns": [
+        {
+          "message": "S02在11月2日至8日实际收款减同期间实际退款是多少？",
+          "expected": {
+            "status": "answer",
+            "metric": "cash_net",
+            "store": "S02",
+            "cents": 0
+          }
+        }
+      ]
+    }
+  ]
+}

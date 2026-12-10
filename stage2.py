@@ -16,14 +16,21 @@ PAYMENTS = [("2026-10-31", "A", "A", 10000), ("2026-11-03", "B", "B", 20000)]
 REFUNDS = [("2026-11-05", "R1", "A", 3000), ("2026-11-10", "R2", "B", 5000)]
 
 
-def make_export(root, payments=PAYMENTS, refunds=REFUNDS, stores=("S01", "S02")):
+def make_export(root, payments=PAYMENTS, refunds=REFUNDS, stores=("S01", "S02"), *,
+                data_start="2026-10-31", data_end=CUTOFF):
+    first, last = date.fromisoformat(data_start), date.fromisoformat(data_end)
+    if first >= last or (last-first).days > 366:
+        raise ValueError("样本日期范围应为 1 至 366 天，结束日不含当天")
+    for row in (*payments, *refunds):
+        if not first <= date.fromisoformat(row[0]) < last:
+            raise ValueError("事件日期不在样本范围内，不能静默丢弃")
     root = Path(root)
     root.mkdir(exist_ok=True, parents=True)
     if any(root.iterdir()):
         raise ValueError("请指定空目录，避免覆盖已有数据")
     manifest = {"stores": list(stores), "batches": []}
     for store in stores:
-        for day in days(date(2026, 10, 31), date.fromisoformat(CUTOFF)):
+        for day in days(first, last):
             for kind, events in zip(KINDS, (payments, refunds)):
                 selected = [r for r in events if r[0] == day.isoformat() and store == "S01"]
                 path = partition_path(root, store, day.isoformat(), kind)

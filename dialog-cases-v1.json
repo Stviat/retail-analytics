@@ -1,0 +1,52 @@
+{
+  "version": "v1",
+  "reference_day": "2026-11-09",
+  "fixture": "stage2.make_export default; do not change ledger data between repeats",
+  "status": "frozen before live inference; not yet model-evaluated",
+  "cases": [
+    {"id":"D01","family":"ambiguous_then_cash","turns":[
+      {"message":"S01上周收的钱扣掉退款，给我看看。","expected":{"status":"clarify","state":{"store":"S01","start":"2026-11-02","end":"2026-11-09","metric":null}}},
+      {"message":"按照钱实际退回的那一天入账，和购买日无关。","expected":{"status":"answer","store":"S01","metric":"cash_net","cents":17000,"entry_ids":["B","R1"],"start":"2026-11-02","end_exclusive":"2026-11-09"}},
+      {"message":"门店改为S02，其他条件都不动。","expected":{"status":"answer","store":"S02","metric":"cash_net","cents":0,"entry_ids":[]}}]},
+    {"id":"D02","family":"ambiguous_then_cohort","turns":[
+      {"message":"S01上周卖出的金额，减了退单后是多少？","expected":{"status":"clarify","state":{"metric":null}}},
+      {"message":"只跟踪上周付款的那批订单，以后的退款也要扣在这批订单上。","expected":{"status":"answer","store":"S01","metric":"order_net","cents":15000,"entry_ids":["B","R2"],"cutoff_exclusive":"2026-11-16"}},
+      {"message":"退款只观察到11月9日结束，包含当天。","expected":{"status":"answer","store":"S01","metric":"order_net","cents":20000,"entry_ids":["B"],"cutoff_exclusive":"2026-11-10"}}]},
+    {"id":"D03","family":"ordinal_resolution","turns":[
+      {"message":"S01上周销售额，退款扣掉。","expected":{"status":"clarify","state":{"refund_basis_pending":true}}},
+      {"message":"后者","expected":{"status":"answer","metric":"order_net","cents":15000}},
+      {"message":"不要这个口径了，改为那一周实际到账减实际退回的钱。","expected":{"status":"answer","metric":"cash_net","cents":17000}}]},
+    {"id":"D04","family":"ordinal_without_question","turns":[
+      {"message":"后者","expected":{"status":"clarify","state":{"metric":null}}},
+      {"message":"S01上周顾客实付，不扣退款。","expected":{"status":"answer","metric":"paid","store":"S01","cents":20000,"entry_ids":["B"]}}]},
+    {"id":"D05","family":"date_change","turns":[
+      {"message":"查S01上周顾客实付，不减退款。","expected":{"status":"answer","metric":"paid","cents":20000}},
+      {"message":"换成11月9日至11月15日，含首尾两天。","expected":{"status":"answer","metric":"paid","cents":0,"start":"2026-11-09","end_exclusive":"2026-11-16"}},
+      {"message":"这个期间按实际收款减期间实际退款算。","expected":{"status":"answer","metric":"cash_net","cents":-5000,"entry_ids":["R2"]}}]},
+    {"id":"D06","family":"cutoff_inclusive","turns":[
+      {"message":"S01上周付款订单减这些订单后来的退款，观察至11月9日当天结束。","expected":{"status":"answer","metric":"order_net","cents":20000,"cutoff_exclusive":"2026-11-10"}},
+      {"message":"观察期限延长到11月10日当天结束。","expected":{"status":"answer","metric":"order_net","cents":15000,"cutoff_exclusive":"2026-11-11","entry_ids":["B","R2"]}}]},
+    {"id":"D07","family":"month_boundary","turns":[
+      {"message":"S01从10月31日到11月3日，首尾都含，只看顾客实付不扣退款。","expected":{"status":"answer","metric":"paid","cents":30000,"start":"2026-10-31","end_exclusive":"2026-11-04","entry_ids":["A","B"]}},
+      {"message":"改为这些日期付款的订单，扣它们截至11月15日的后续退款，含15日。","expected":{"status":"answer","metric":"order_net","cents":22000,"cutoff_exclusive":"2026-11-16","entry_ids":["A","B","R1","R2"]}}]},
+    {"id":"D08","family":"revoke_basis","turns":[
+      {"message":"S01上周不扣退款的实付金额。","expected":{"status":"answer","metric":"paid","cents":20000}},
+      {"message":"不是不扣，我要扣退款，但还没决定按哪段时间归。","expected":{"status":"clarify","state":{"metric":null,"refund_basis_pending":true}}},
+      {"message":"前者","expected":{"status":"answer","metric":"cash_net","cents":17000}}]},
+    {"id":"D09","family":"unsupported_preserves_state","turns":[
+      {"message":"S01上周顾客实付，不扣退款。","expected":{"status":"answer","metric":"paid","cents":20000}},
+      {"message":"同一家店库存还有多少？","expected":{"status":"unsupported","state":{"store":"S01","metric":"paid"}}},
+      {"message":"那还是实付，只把门店换成S02。","expected":{"status":"answer","metric":"paid","store":"S02","cents":0}}]},
+    {"id":"D10","family":"invalid_cutoff_then_repair","turns":[
+      {"message":"S01上周支付订单减后续退款，但退款只观察到11月1日。","expected":{"status":"clarify"}},
+      {"message":"我把截止日说错了，改到11月15日结束，包括当天。","expected":{"status":"answer","metric":"order_net","cents":15000,"cutoff_exclusive":"2026-11-16"}}]},
+    {"id":"D11","family":"pending_store_change","turns":[
+      {"message":"S01上周扣完退款还剩多少？","expected":{"status":"clarify","state":{"refund_basis_pending":true}}},
+      {"message":"先把门店换成S02，退款怎么记还没定。","expected":{"status":"clarify","state":{"store":"S02","metric":null,"refund_basis_pending":true}}},
+      {"message":"按退款真正发生的日期记。","expected":{"status":"answer","store":"S02","metric":"cash_net","cents":0}}]},
+    {"id":"D12","family":"no_refund_vs_net","turns":[
+      {"message":"S01上周实际收到的钱减上周实际退回的钱。","expected":{"status":"answer","metric":"cash_net","cents":17000}},
+      {"message":"这次不要减任何退款，只算顾客支付成功的钱。","expected":{"status":"answer","metric":"paid","cents":20000}},
+      {"message":"按天列出来，口径照旧。","expected":{"status":"answer","metric":"paid","cents":20000,"state":{"grain":"day"}}}]}
+  ]
+}
